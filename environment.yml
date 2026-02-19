@@ -1,0 +1,11 @@
+name: money-tracker
+channels:
+  - defaults
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+    - kivy==2.1.0
+    - cython==0.29.36
+    - buildozer
