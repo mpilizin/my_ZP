@@ -1,0 +1,68 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:  # Позволяет запускать вручную
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+    
+    - name: Install system dependencies
+      run: |
+        sudo apt update
+        sudo apt install -y \
+          git \
+          wget \
+          unzip \
+          python3-pip \
+          python3-dev \
+          build-essential \
+          libssl-dev \
+          libffi-dev \
+          liblzma-dev \
+          libncurses5-dev \
+          libsqlite3-dev \
+          libreadline-dev \
+          libbz2-dev \
+          libgdbm-dev \
+          zlib1g-dev \
+          uuid-dev \
+          lzma-dev \
+          openjdk-17-jdk \
+          autoconf \
+          automake \
+          cmake \
+          libtool \
+          pkg-config
+    
+    - name: Install Cython
+      run: |
+        pip install --upgrade pip
+        pip install cython==0.29.36
+    
+    - name: Install Buildozer
+      run: |
+        pip install buildozer
+    
+    - name: Build with Buildozer
+      run: |
+        buildozer android debug
+    
+    - name: Upload APK
+      uses: actions/upload-artifact@v3
+      with:
+        name: app-apk
+        path: bin/*.apk
